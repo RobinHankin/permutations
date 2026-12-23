@@ -405,6 +405,21 @@ as.character.cycle <- function(x, ...) {
   }))
 }
 
+#' @rawNamespace if (getRversion() >= "4.2.0") S3method(mtfrm, permutation)
+mtfrm.permutation <- function(x) {
+  if (length(x) == 0) {
+    return(character(0))
+  }
+  vapply(unclass(as.cycle(x)), function(cyc) {
+    if (length(cyc) == 0) {
+      return("()")
+    }
+    paste(vapply(cyc, function(u) {
+      paste0("(", paste(sprintf("%.0f", trunc(u)), collapse = ","), ")")
+    }, character(1)), collapse = "")
+  }, character(1), USE.NAMES = FALSE)
+}
+
 #' @export
 standard_cyclist <- function(x, n = NULL) {
   xvec <- unlist(x, recursive = TRUE)
